@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📘 محلل الخوارزميات التفاعلي</title>
+    <!-- تحميل Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- تحميل خط Cairo من Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <style>
+        /* استخدام خط Cairo كخط أساسي */
+        body {
+            font-family: 'Cairo', sans-serif;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        /* تأثير الزجاج المصنفر */
+        .frosted-glass {
+            background: rgba(255, 255, 255, 0.7); /* زيادة التعتيم قليلاً للوضوح */
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.3);
+        }
+        
+        /* تخصيص شريط التمرير للسرعة */
+        input[type=range]::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            appearance: none;
+            width: 20px;
+            height: 20px;
+            background: #3b82f6; /* blue-500 */
+            cursor: pointer;
+            border-radius: 50%;
+            margin-top: -6px; /* لضبط التوسيط */
+        }
+
+        input[type=range]::-moz-range-thumb {
+            width: 20px;
+            height: 20px;
+            background: #3b82f6;
+            cursor: pointer;
+            border-radius: 50%;
+        }
+        
+        /* أزرار الراديو للاختبارات */
+        .quiz-option input[type="radio"]:checked + label {
+            background-color: #dbeafe; /* blue-100 */
+            border-color: #3b82f6; /* blue-500 */
+            font-weight: 700; /* أثقل */
+            box-shadow: 0 4px 10px rgba(59, 130, 246, 0.2); /* ظل ناعم */
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-gray-100 to-gray-200 text-gray-800">
+
+    <!-- الشريط العلوي للتنقل -->
+    <nav class="frosted-glass shadow-lg fixed w-full top-0 z-10">
+        <div class="container mx-auto px-4 py-3 flex justify-between items-center">
+            <h1 class="text-xl md:text-2xl font-bold text-gray-900">📘 محلل الخوارزميات</h1>
+            <div class="space-x-2 md:space-x-4">
+                <button data-section="theory" class="nav-btn px-3 py-2 rounded-lg text-sm md:text-base font-medium text-gray-700 hover:bg-gray-900/10 transition-colors">🎓 الشرح النظري</button>
+                <button data-section="visualizer" class="nav-btn px-3 py-2 rounded-lg text-sm md:text-base font-medium text-white bg-blue-500 hover:bg-blue-500/90 transition-colors">🎨 المحاكاة</button>
+                <button data-section="quiz" class="nav-btn px-3 py-2 rounded-lg text-sm md:text-base font-medium text-gray-700 hover:bg-gray-900/10 transition-colors">🧩 الاختبار</button>
+                <button data-section="dashboard" class="nav-btn px-3 py-2 rounded-lg text-sm md:text-base font-medium text-gray-700 hover:bg-gray-900/10 transition-colors">📊 المقارنة</button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- حاوية المحتوى الرئيسي -->
+    <main class="container mx-auto px-4 pt-24 pb-8">
+
+        <!-- ========================== -->
+        <!--     قسم الشرح النظري      -->
+        <!-- ========================== -->
+        <section id="theory" class="content-section hidden frosted-glass p-6 md:p-8 rounded-2xl shadow-xl mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-blue-600 border-b-2 pb-2">🎓 الشرح النظري: تحليل الخوارزميات</h2>
+            
+            <div class="space-y-6">
+                <!-- تعقيد الزمن -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">١. التعقيد الزمني (Time Complexity)</h3>
+                    <p class="text-lg leading-relaxed">
+                        التعقيد الزمني هو طريقة لوصف "كم من الوقت" تستغرقه الخوارزمية لتكتمل، بناءً على حجم المدخلات (n). نحن لا نقيسه بالثواني، بل بعدد العمليات الأساسية التي تقوم بها الخوارزمية.
+                    </p>
+                </div>
+
+                <!-- تعقيد المكان -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">٢. التعقيد المكاني (Space Complexity)</h3>
+                    <p class="text-lg leading-relaxed">
+                        التعقيد المكاني يصف "مقدار الذاكرة" (Memory) الذي تحتاجه الخوارزمية لتشتغل. هذا يشمل الذاكرة المستخدمة للمدخلات نفسها وأي ذاكرة إضافية تنشئها الخوارزمية (مثل مصفوفات مساعدة).
+                    </p>
+                </div>
+
+                <!-- Big O Notation -->
+                <div>
+                    <h3 class="text-2xl font-semibold mb-2">٣. تدوين Big O (Big O Notation)</h3>
+                    <p class="text-lg leading-relaxed">
+                        تدوين Big O هو اللغة التي نستخدمها لوصف التعقيد. إنه يركز على "أسوأ سيناريو" (Worst-Case Scenario) وكيف ينمو أداء الخوارزمية مع زيادة حجم المدخلات (n) بشكل كبير جداً.
+                    </p>
+                    
+                    <div class="mt-4 grid grid-cols-1 md:grid-cols-3 gap-4">
+                        <!-- O(n) -->
+                        <div class="border border-gray-200/50 p-4 rounded-xl shadow-sm bg-white/50">
+                            <h4 class="text-xl font-bold text-green-600">O(n) - خطي</h4>
+                            <p>الوقت يزداد بشكل خطي مع حجم المدخلات. مثال: البحث في مصفوفة غير مرتبة.</p>
+                            <svg viewBox="0 0 100 100" class="w-full h-32 mt-2">
+                                <polyline points="0,90 90,10" fill="none" stroke="#16a34a" stroke-width="3"/>
+                                <text x="50" y="50" font-size="10" fill="#16a34a">n</text>
+                            </svg>
+                        </div>
+                        <!-- O(n^2) -->
+                        <div class="border border-gray-200/50 p-4 rounded-xl shadow-sm bg-white/50">
+                            <h4 class="text-xl font-bold text-red-600">O(n²) - تربيعي</h4>
+                            <p>الوقت يزداد بشكل كبير جداً. مثال: Bubble Sort (حلقتان متداخلتان).</p>
+                            <svg viewBox="0 0 100 100" class="w-full h-32 mt-2">
+                                <path d="M 0 90 Q 50 90, 90 10" fill="none" stroke="#dc2626" stroke-width="3"/>
+                                <text x="70" y="30" font-size="10" fill="#dc2626">n²</text>
+                            </svg>
+                        </div>
+                        <!-- O(log n) -->
+                        <div class="border border-gray-200/50 p-4 rounded-xl shadow-sm bg-white/50">
+                            <h4 class="text-xl font-bold text-blue-600">O(log n) - لوغاريتمي</h4>
+                            <p>فعال جداً. الوقت يزداد ببطء شديد. مثال: البحث الثنائي (Binary Search).</p>
+                            <svg viewBox="0 0 100 100" class="w-full h-32 mt-2">
+                                <path d="M 0 90 Q 50 60, 90 50" fill="none" stroke="#000" stroke-width="3"/>
+                                <text x="70" y="60" font-size="10" fill="#000">log n</text>
+                            </svg>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ========================== -->
+        <!--        قسم المحاكاة         -->
+        <!-- ========================== -->
+        <section id="visualizer" class="content-section frosted-glass p-6 md:p-8 rounded-2xl shadow-xl mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-blue-600 border-b-2 pb-2">🎨 محاكي خوارزميات الترتيب</h2>
+            
+            <!-- لوحة التحكم -->
+            <div class="grid grid-cols-1 md:grid-cols-5 gap-4 mb-6 p-4 bg-gray-50/80 rounded-xl border border-white/50">
+                <!-- اختيار الخوارزمية -->
+                <div class="col-span-1 md:col-span-1">
+                    <label for="algorithmSelect" class="block text-sm font-medium text-gray-700 mb-1">اختر الخوارزمية:</label>
+                    <select id="algorithmSelect" class="w-full p-2 border border-gray-300 rounded-md shadow-sm focus:ring-blue-500 focus:border-blue-500">
+                        <option value="bubble">Bubble Sort - O(n²)</option>
+                        <option value="selection">Selection Sort - O(n²)</option>
+                        <option value="insertion">Insertion Sort - O(n²)</option>
+                        <option value="merge">Merge Sort - O(n log n)</option>
+                        <option value="quick">Quick Sort - O(n log n)</option>
+                    </select>
+                </div>
+                
+                <!-- التحكم بالسرعة -->
+                <div class="col-span-1 md:col-span-2">
+                    <label for="speedSlider" class="block text-sm font-medium text-gray-700 mb-1">سرعة التنفيذ: <span id="speedValue">50</span> ms</label>
+                    <input type="range" id="speedSlider" min="10" max="500" value="50" class="w-full h-2 bg-gray-200 rounded-lg appearance-none cursor-pointer">
+                </div>
+                
+                <!-- الأزرار -->
+                <div class="col-span-1 md:col-span-2 flex items-end space-x-2 space-x-reverse">
+                    <button id="startBtn" class="flex-1 bg-green-500 text-white rounded-full py-3 px-5 font-bold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">▶️ ابدأ</button>
+                    <button id="pauseBtn" class="flex-1 bg-yellow-500 text-white rounded-full py-3 px-5 font-bold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200" disabled>⏸ إيقاف مؤقت</button>
+                    <button id="resetBtn" class="flex-1 bg-blue-500 text-white rounded-full py-3 px-5 font-bold shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">🔄 توليد</button>
+                </div>
+            </div>
+
+            <!-- حاوية الكانفاس -->
+            <div class="bg-black p-4 rounded-xl shadow-inner">
+                <canvas id="sortCanvas" class="w-full" height="400"></canvas>
+            </div>
+            
+            <!-- حاوية الشرح النصي للخطوات -->
+            <div class="mt-4 p-4 bg-gray-100/90 border border-white/50 rounded-xl shadow-inner min-h-[60px]">
+                <h4 class="text-lg font-semibold mb-2 text-gray-700">خطوات الخوارزمية:</h4>
+                <p id="visualizerExplanation" class="text-base text-gray-800 font-mono">اضغط 'ابدأ' لرؤية الشرح خطوة بخطوة.</p>
+            </div>
+        </section>
+
+        <!-- ========================== -->
+        <!--         قسم الاختبار        -->
+        <!-- ========================== -->
+        <section id="quiz" class="content-section hidden frosted-glass p-6 md:p-8 rounded-2xl shadow-xl mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-blue-600 border-b-2 pb-2">🧩 اختبار معلوماتك</h2>
+            
+            <div id="quizContainer" class="max-w-2xl mx-auto">
+                <div id="quizProgress" class="text-lg font-medium text-gray-500 mb-2"></div>
+                <div id="quizQuestion" class="text-2xl font-semibold mb-4"></div>
+                <div id="quizOptions" class="space-y-3 mb-4">
+                    <!-- سيتم ملء الخيارات هنا بواسطة JS -->
+                </div>
+                
+                <div id="quizFeedback" class="p-4 rounded-md text-lg font-semibold hidden"></div>
+                
+                <div id="aiHint" class="p-4 mt-4 rounded-md bg-blue-50 border border-blue-200 text-blue-800 hidden">
+                    <span class="font-bold">💡 تلميح:</span>
+                    <span id="aiHintText"></span>
+                </div>
+
+                <button id="nextQuizBtn" class="mt-6 w-full bg-blue-500 text-white rounded-full py-3 font-semibold hover:bg-blue-600 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 hidden">السؤال التالي ⇦</button>
+                <div id="quizResult" class="text-center"></div>
+            </div>
+        </section>
+
+        <!-- ========================== -->
+        <!--      قسم لوحة المقارنة     -->
+        <!-- ========================== -->
+        <section id="dashboard" class="content-section hidden frosted-glass p-6 md:p-8 rounded-2xl shadow-xl mb-8">
+            <h2 class="text-3xl font-bold mb-6 text-blue-600 border-b-2 pb-2">📊 لوحة المقارنة</h2>
+            <p class="mb-4 text-lg">
+                اضغط على الزر لتشغيل جميع خوارزميات الترتيب على نفس المصفوفة العشوائية (حجم: 200 عنصر) وقياس زمن التنفيذ الفعلي بالمللي ثانية (ms).
+            </p>
+            <button id="startComparisonBtn" class="w-full md:w-auto bg-green-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-green-600 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200 mb-6">
+                🚀 ابدأ المقارنة
+            </button>
+            
+            <div id="comparisonChart" class="space-y-4">
+                <!-- سيتم ملء النتائج هنا -->
+            </div>
+            
+            <div id="comparisonLoader" class="text-center p-8 hidden">
+                <div class="animate-spin rounded-full h-12 w-12 border-b-2 border-blue-500 mx-auto"></div>
+                <p class="mt-4 text-lg font-semibold">جاري إجراء المقارنة... قد يستغرق هذا بعض الوقت.</p>
+            </div>
+        </section>
+
+    </main>
+
+    <script type="module">
+        // ===================================
+        //      الإعدادات العامة والمتغيرات
+        // ===================================
+        const canvas = document.getElementById('sortCanvas');
+        const ctx = canvas.getContext('2d');
+
+        // عناصر التحكم بالمحاكاة
+        const algorithmSelect = document.getElementById('algorithmSelect');
+        const speedSlider = document.getElementById('speedSlider');
+        const speedValue = document.getElementById('speedValue');
+        const startBtn = document.getElementById('startBtn');
+        const pauseBtn = document.getElementById('pauseBtn');
+        const resetBtn = document.getElementById('resetBtn');
+        const visualizerExplanation = document.getElementById('visualizerExplanation'); // <-- إضافة جديدة
+
+        // عناصر التنقل
+        const navButtons = document.querySelectorAll('.nav-btn');
+        const contentSections = document.querySelectorAll('.content-section');
+
+        // عناصر الاختبار
+        const quizContainer = document.getElementById('quizContainer');
+        const quizProgress = document.getElementById('quizProgress'); // <-- إضافة جديدة
+        const quizQuestion = document.getElementById('quizQuestion');
+        const quizOptions = document.getElementById('quizOptions');
+        const quizFeedback = document.getElementById('quizFeedback');
+        const aiHint = document.getElementById('aiHint');
+        const aiHintText = document.getElementById('aiHintText');
+        const nextQuizBtn = document.getElementById('nextQuizBtn');
+        const quizResult = document.getElementById('quizResult');
+
+        // عناصر المقارنة
+        const startComparisonBtn = document.getElementById('startComparisonBtn');
+        const comparisonChart = document.getElementById('comparisonChart');
+        const comparisonLoader = document.getElementById('comparisonLoader');
+
+        // متغيرات الحالة
+        let array = [];
+        let arraySize = 8; // <-- تم التعديل: تقليل عدد الأعمدة
+        let speed = 50;
+        let isSorting = false;
+        let isPaused = false;
+        let resetFlag = false; // لإيقاف الخوارزميات قيد التشغيل
+        let pauseResolve = null; // لحفظ دالة resolve الخاصة بالـ Promise
+
+        // ألوان الرسم
+        const BAR_COLOR = "#fffff6"; // blue-500
+        const COMPARE_COLOR = "#f59e0b"; // yellow-500
+        const SWAP_COLOR = "#ef4444"; // red-500
+        const SORTED_COLOR = "#16a34a"; // green-600
+
+        // ===================================
+        //      1. منطق التنقل بين الأقسام
+        // ===================================
+        navButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                const sectionId = btn.getAttribute('data-section');
+                
+                // إخفاء جميع الأقسام
+                contentSections.forEach(section => {
+                    section.classList.add('hidden');
+                });
+
+                // إظهار القسم المطلوب
+                document.getElementById(sectionId).classList.remove('hidden');
+
+                // تحديث الزر النشط
+                navButtons.forEach(b => {
+                    b.classList.remove('bg-blue-500', 'text-white');
+                    b.classList.add('text-gray-700', 'hover:bg-gray-900/10');
+                });
+                btn.classList.add('bg-blue-500', 'text-white');
+                btn.classList.remove('text-gray-700', 'hover:bg-gray-900/10');
+                
+                // إعادة رسم الكانفاس عند العودة لقسم المحاكاة
+                if(sectionId === 'visualizer') {
+                    resizeCanvas();
+                    drawArray(array);
+                }
+            });
+        });
+
+        // ===================================
+        //      2. منطق محاكي الترتيب
+        // ===================================
+
+        // دالة مساعدة للنوم (التأخير)
+        function sleep(ms) {
+            return new Promise(resolve => setTimeout(resolve, ms));
+        }
+
+        // دالة لإدارة الإيقاف المؤقت
+        async function pauseHandler() {
+            if (isPaused) {
+                await new Promise(resolve => {
+                    pauseResolve = resolve;
+                });
+            }
+        }
+
+        // توليد مصفوفة جديدة
+        function generateArray() {
+            resetFlag = true; // إرسال إشارة لإيقاف أي عملية ترتيب سابقة
+            array = [];
+            for (let i = 0; i < arraySize; i++) {
+                array.push(Math.floor(Math.random() * 90) + 10); // <-- تم التعديل: قيم بين 10 و 99 لتناسب الرسم
+            }
+            resetFlag = false; // إعادة الضبط
+            isSorting = false;
+            isPaused = false;
+            updateButtonStates();
+            drawArray(array);
+            visualizerExplanation.textContent = "تم توليد مصفوفة جديدة. اضغط 'ابدأ' للترتيب."; // <-- إضافة جديدة
+        }
+        
+        // إعادة تعيين المصفوفة
+        function resetArray() {
+            generateArray();
+        }
+
+        // ضبط حجم الكانفاس
+        function resizeCanvas() {
+            canvas.width = canvas.clientWidth;
+            // الارتفاع ثابت
+        }
+        
+        // رسم المصفوفة على الكانفاس
+        function drawArray(arr, colorIndices = {}, sortedIndices = {}) {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            const barWidth = canvas.width / arr.length;
+            const textHeight = 30; // <-- إضافة: مساحة للأرقام
+            const drawingAreaHeight = canvas.height - textHeight; // <-- إضافة: ارتفاع منطقة الرسم
+            const maxValue = 100; // <-- إضافة: أقصى قيمة (بناءً على دالة التوليد 10-99)
+            
+            for (let i = 0; i < arr.length; i++) {
+                const barHeight = (arr[i] / maxValue) * drawingAreaHeight; // <-- تعديل: حساب الارتفاع
+                const x = i * barWidth;
+                const y = drawingAreaHeight - barHeight; // <-- تعديل: تحديد موقع y
+
+                if (sortedIndices[i]) {
+                    ctx.fillStyle = SORTED_COLOR;
+                } else if (colorIndices[i] === 'swap') {
+                    ctx.fillStyle = SWAP_COLOR;
+                } else if (colorIndices[i] === 'compare') {
+                    ctx.fillStyle = COMPARE_COLOR;
+                } else {
+                    ctx.fillStyle = BAR_COLOR;
+                }
+                
+                ctx.fillRect(x, y, barWidth - 4, barHeight); // <-- تعديل: إضافة فراغ بسيط بين الأعمدة
+
+                // --- إضافة: رسم الأرقام تحت الأعمدة ---
+                ctx.fillStyle = "#FFFFFF"; // لون النص أبيض ليناسب الخلفية الداكنة
+                ctx.font = "16px Cairo";
+                ctx.textAlign = "center";
+                // يتم عرض الرقم في منتصف العمود
+                ctx.fillText(arr[i], x + (barWidth / 2), canvas.height - 10);
+            }
+        }
+
+        // دالة تبديل عنصرين
+        function swap(arr, i, j) {
+            let temp = arr[i];
+            arr[i] = arr[j];
+            arr[j] = temp;
+        }
+
+        // تحديث حالة الأزرار
+        function updateButtonStates() {
+            startBtn.disabled = isSorting;
+            pauseBtn.disabled = !isSorting;
+            resetBtn.disabled = isSorting && !isPaused; // يمكن التوليد أثناء الإيقاف
+            algorithmSelect.disabled = isSorting;
+            
+            if (isPaused) {
+                pauseBtn.textContent = "▶️ استئناف";
+                pauseBtn.classList.remove('bg-yellow-500', 'hover:bg-yellow-600');
+                pauseBtn.classList.add('bg-cyan-500', 'hover:bg-cyan-600');
+            } else {
+                pauseBtn.textContent = "⏸ إيقاف مؤقت";
+                pauseBtn.classList.remove('bg-cyan-500', 'hover:bg-cyan-600');
+                pauseBtn.classList.add('bg-yellow-500', 'hover:bg-yellow-600');
+            }
+        }
+
+        // بدء عملية الترتيب
+        async function startSort() {
+            if (isSorting) return;
+            
+            isSorting = true;
+            isPaused = false;
+            resetFlag = false;
+            updateButtonStates();
+            visualizerExplanation.textContent = "بدء عملية الترتيب..."; // <-- إضافة جديدة
+
+            const algorithm = algorithmSelect.value;
+            let sortedIndices = {};
+
+            try {
+                switch (algorithm) {
+                    case 'bubble':
+                        await bubbleSort(array, sortedIndices);
+                        break;
+                    case 'selection':
+                        await selectionSort(array, sortedIndices);
+                        break;
+                    case 'insertion':
+                        await insertionSort(array, sortedIndices);
+                        break;
+                    case 'merge':
+                        await mergeSort(array, 0, array.length - 1, sortedIndices);
+                        break;
+                    case 'quick':
+                        await quickSort(array, 0, array.length - 1, sortedIndices);
+                        break;
+                }
+                
+                if (!resetFlag) {
+                    // تم الانتهاء بنجاح
+                    drawArray(array, {}, Array(array.length).fill(true).reduce((acc, _, i) => { acc[i] = true; return acc; }, {}));
+                    visualizerExplanation.textContent = "اكتمل الترتيب!"; // <-- إضافة جديدة
+                }
+
+            } catch (e) {
+                console.error(e);
+            } finally {
+                isSorting = false;
+                isPaused = false;
+                updateButtonStates();
+            }
+        }
+
+        // إيقاف/استئناف
+        function togglePause() {
+            isPaused = !isPaused;
+            updateButtonStates();
+            
+            if (!isPaused && pauseResolve) {
+                pauseResolve(); // استئناف الـ Promise المعلق
+                pauseResolve = null;
+            }
+        }
+
+        // ربط الأحداث
+        speedSlider.addEventListener('input', (e) => {
+            speed = parseInt(e.target.value);
+            speedValue.textContent = speed;
+        });
+
+        startBtn.addEventListener('click', startSort);
+        pauseBtn.addEventListener('click', togglePause);
+        resetBtn.addEventListener('click', resetArray);
+        window.addEventListener('resize', () => {
+             resizeCanvas();
+             drawArray(array);
+        });
+
+        // --- خوارزميات الترتيب (نسخ المحاكاة) ---
+
+        async function bubbleSort(arr, sortedIndices) {
+            for (let i = 0; i < arr.length; i++) {
+                let swapped = false;
+                for (let j = 0; j < arr.length - i - 1; j++) {
+                    if (resetFlag) return;
+                    await pauseHandler();
+                    
+                    visualizerExplanation.textContent = `[${j}] و [${j+1}] مقارنة: هل ${arr[j]} > ${arr[j+1]}؟`; // <-- إضافة جديدة
+                    drawArray(arr, { [j]: 'compare', [j+1]: 'compare' }, sortedIndices);
+                    await sleep(speed);
+
+                    if (arr[j] > arr[j + 1]) {
+                        visualizerExplanation.textContent = `نعم، تبديل: ${arr[j]} و ${arr[j+1]} سيتم تبديل أماكنهم.`; // <-- إضافة جديدة
+                        swap(arr, j, j + 1);
+                        swapped = true;
+                        drawArray(arr, { [j]: 'swap', [j+1]: 'swap' }, sortedIndices);
+                        await sleep(speed);
+                    }
+                }
+                sortedIndices[arr.length - 1 - i] = true; // تم ترتيب العنصر الأخير
+                visualizerExplanation.textContent = `الدورة ${i+1} اكتملت. العنصر ${arr[arr.length - 1 - i]} في مكانه الصحيح.`; // <-- إضافة جديدة
+                if (!swapped) {
+                    visualizerExplanation.textContent = "اكتمل الترتيب (لم تحدث تبديلات)."; // <-- إضافة جديدة
+                    // تأكد من تلوين كل شيء كـ "مرتب"
+                     Object.keys(arr).forEach(k => sortedIndices[k] = true);
+                    break;
+                }
+            }
+        }
+
+        async function selectionSort(arr, sortedIndices) {
+            for (let i = 0; i < arr.length; i++) {
+                let minIdx = i;
+                visualizerExplanation.textContent = `البحث عن أصغر عنصر بدءاً من [${i}]. الحد الأدنى الحالي: ${arr[minIdx]} في [${minIdx}]`; // <-- إضافة جديدة
+                
+                for (let j = i + 1; j < arr.length; j++) {
+                    if (resetFlag) return;
+                    await pauseHandler();
+                    
+                    visualizerExplanation.textContent = `مقارنة [${j}] (${arr[j]}) مع الحد الأدنى [${minIdx}] (${arr[minIdx]})`; // <-- إضافة جديدة
+                    drawArray(arr, { [i]: 'swap', [j]: 'compare', [minIdx]: 'compare' }, sortedIndices);
+                    await sleep(speed);
+                    
+                    if (arr[j] < arr[minIdx]) {
+                        minIdx = j;
+                        visualizerExplanation.textContent = `تم إيجاد حد أدنى جديد: ${arr[j]} في [${j}]`; // <-- إضافة جديدة
+                    }
+                }
+                if (minIdx !== i) {
+                    visualizerExplanation.textContent = `تبديل الحد الأدنى [${minIdx}] (${arr[minIdx]}) مع العنصر [${i}] (${arr[i]})`; // <-- إضافة جديدة
+                    swap(arr, i, minIdx);
+                    drawArray(arr, { [i]: 'swap', [minIdx]: 'swap' }, sortedIndices);
+                    await sleep(speed);
+                }
+                sortedIndices[i] = true;
+                visualizerExplanation.textContent = `العنصر ${arr[i]} في مكانه الصحيح.`; // <-- إضافة جديدة
+            }
+        }
+
+        async function insertionSort(arr, sortedIndices) {
+            sortedIndices[0] = true;
+            for (let i = 1; i < arr.length; i++) {
+                let current = arr[i];
+                let j = i - 1;
+                visualizerExplanation.textContent = `إدراج العنصر [${i}] (${current}) في الجزء المرتب.`; // <-- إضافة جديدة
+                
+                while (j >= 0 && arr[j] > current) {
+                    if (resetFlag) return;
+                    await pauseHandler();
+                    
+                    visualizerExplanation.textContent = `مقارنة ${current} مع ${arr[j]}. ${arr[j]} أكبر، سيتم إزاحته لليمين.`; // <-- إضافة جديدة
+                    drawArray(arr, { [i]: 'swap', [j]: 'compare', [j+1]: 'compare' }, sortedIndices);
+                    await sleep(speed);
+                    
+                    arr[j + 1] = arr[j];
+                    
+                    drawArray(arr, { [i]: 'swap', [j]: 'swap', [j+1]: 'swap' }, sortedIndices);
+                    await sleep(speed);
+                    
+                    sortedIndices[j+1] = false; // قد يتغير مكانه
+                    sortedIndices[j] = true;
+                    j--;
+                }
+                arr[j + 1] = current;
+                visualizerExplanation.textContent = `تم إدراج ${current} في المكان [${j + 1}]`; // <-- إضافة جديدة
+                sortedIndices[j+1] = true;
+                sortedIndices[i] = true;
+            }
+        }
+        
+        async function mergeSort(arr, l, r, sortedIndices) {
+            if (l >= r) {
+                 if(l === r) sortedIndices[l] = true;
+                 return;
+            }
+            if (resetFlag) return;
+
+            visualizerExplanation.textContent = `تقسيم المصفوفة من [${l}] إلى [${r}]`; // <-- إضافة جديدة
+            let m = Math.floor(l + (r - l) / 2);
+            await mergeSort(arr, l, m, sortedIndices);
+            await mergeSort(arr, m + 1, r, sortedIndices);
+            
+            visualizerExplanation.textContent = `دمج الأجزاء [${l}-${m}] و [${m+1}-${r}]`; // <-- إضافة جديدة
+            await merge(arr, l, m, r, sortedIndices);
+        }
+
+        async function merge(arr, l, m, r, sortedIndices) {
+            let n1 = m - l + 1;
+            let n2 = r - m;
+            let L = new Array(n1);
+            let R = new Array(n2);
+
+            for (let i = 0; i < n1; i++) L[i] = arr[l + i];
+            for (let j = 0; j < n2; j++) R[j] = arr[m + 1 + j];
+
+            let i = 0, j = 0, k = l;
+            while (i < n1 && j < n2) {
+                if (resetFlag) return;
+                await pauseHandler();
+                
+                visualizerExplanation.textContent = `دمج: مقارنة ${L[i]} (من الجزء الأيسر) و ${R[j]} (من الجزء الأيمن).`; // <-- إضافة جديدة
+                drawArray(arr, { [l+i]: 'compare', [m+1+j]: 'compare' }, sortedIndices);
+                await sleep(speed);
+
+                if (L[i] <= R[j]) {
+                    arr[k] = L[i];
+                    i++;
+                } else {
+                    arr[k] = R[j];
+                    j++;
+                }
+                visualizerExplanation.textContent = `وضع العنصر الأصغر (${arr[k]}) في [${k}]`; // <-- إضافة جديدة
+                drawArray(arr, { [k]: 'swap' }, sortedIndices);
+                await sleep(speed);
+                sortedIndices[k] = true;
+                k++;
+            }
+            while (i < n1) {
+                if (resetFlag) return;
+                arr[k] = L[i];
+                drawArray(arr, { [k]: 'swap' }, sortedIndices);
+                await sleep(speed);
+                sortedIndices[k] = true;
+                i++; k++;
+            }
+            while (j < n2) {
+                if (resetFlag) return;
+                arr[k] = R[j];
+                drawArray(arr, { [k]: 'swap' }, sortedIndices);
+                await sleep(speed);
+                sortedIndices[k] = true;
+                j++; k++;
+            }
+        }
+        
+        async function quickSort(arr, low, high, sortedIndices) {
+            if (low < high) {
+                if (resetFlag) return;
+                visualizerExplanation.textContent = `ترتيب الجزء [${low}] إلى [${high}]`; // <-- إضافة جديدة
+                let pi = await partition(arr, low, high, sortedIndices);
+                sortedIndices[pi] = true;
+                
+                await quickSort(arr, low, pi - 1, sortedIndices);
+                await quickSort(arr, pi + 1, high, sortedIndices);
+            } else if (low === high) {
+                 sortedIndices[low] = true;
+            }
+        }
+        
+        async function partition(arr, low, high, sortedIndices) {
+            let pivot = arr[high]; // اختيار العنصر الأخير كمحور
+            let i = (low - 1); // مؤشر للعنصر الأصغر
+            
+            visualizerExplanation.textContent = `تقسيم حول المحور ${pivot} (في [${high}])`; // <-- إضافة جديدة
+            drawArray(arr, { [high]: 'swap' }, sortedIndices); // تلوين المحور
+            await sleep(speed);
+
+            for (let j = low; j <= high - 1; j++) {
+                if (resetFlag) return -1;
+                await pauseHandler();
+                
+                visualizerExplanation.textContent = `مقارنة العنصر [${j}] (${arr[j]}) بالمحور ${pivot}`; // <-- إضافة جديدة
+                drawArray(arr, { [j]: 'compare', [high]: 'swap', [i+1]: 'compare' }, sortedIndices);
+                await sleep(speed);
+
+                if (arr[j] < pivot) {
+                    i++;
+                    visualizerExplanation.textContent = `العنصر [${j}] أصغر. تبديله مع [${i}] (${arr[i]})`; // <-- إضافة جديدة
+                    swap(arr, i, j);
+                    
+                    drawArray(arr, { [i]: 'swap', [j]: 'swap' }, sortedIndices);
+                    await sleep(speed);
+                }
+            }
+            visualizerExplanation.textContent = `وضع المحور ${pivot} في مكانه الصحيح [${i+1}]`; // <-- إضافة جديدة
+            swap(arr, i + 1, high);
+            drawArray(arr, { [i+1]: 'swap', [high]: 'swap' }, sortedIndices);
+            await sleep(speed);
+            
+            return (i + 1);
+        }
+
+        // ===================================
+        //      3. منطق الاختبار (Quiz)
+        // ===================================
+        
+        // --- تم تحديث بنك الأسئلة ---
+        const quizData = [
+            {
+                question: "ما هو تعقيد الزمن (أسوأ سيناريو) لخوارزمية Bubble Sort؟",
+                options: ["O(n)", "O(n log n)", "O(n²)", "O(1)"],
+                answer: 2,
+                hint: "تحتوي هذه الخوارزمية على حلقتي تكرار متداخلتين تمر كل منهما على معظم عناصر المصفوفة."
+            },
+            {
+                question: "أي من هذه الخوارزميات تستخدم مبدأ 'فرق تسد' (Divide and Conquer)؟",
+                options: ["Insertion Sort", "Merge Sort", "Bubble Sort", "Selection Sort"],
+                answer: 1,
+                hint: "الخوارزمية التي تقسم المصفوفة إلى نصفين مراراً وتكراراً ثم تدمج النتائج."
+            },
+            {
+                question: "ما هو التعقيد المكاني (Space Complexity) لخوارزمية Insertion Sort (في مكانها)؟",
+                options: ["O(n²)", "O(n)", "O(log n)", "O(1)"],
+                answer: 3,
+                hint: "هذه الخوارزمية ترتب المصفوفة في مكانها ولا تحتاج إلى مصفوفات إضافية بحجم المدخلات."
+            },
+            {
+                question: "ما هو أفضل تعقيد زمني لخوارزمية Quick Sort؟",
+                options: ["O(n log n)", "O(n²)", "O(n)", "O(log n)"],
+                answer: 0,
+                hint: "يحدث أفضل سيناريو عندما يقسم المحور (pivot) المصفوفة إلى نصفين متساويين تقريباً في كل مرة."
+            },
+            {
+                question: "خوارزمية A تعقيدها O(n) وخوارزمية B تعقيدها O(log n). هل هذا يعني أن B *دائماً* أسرع من A؟",
+                options: ["نعم", "لا"],
+                answer: 1,
+                hint: "تدوين Big O يصف الأداء عند تزايد حجم المدخلات (n) بشكل كبير، وليس بالضرورة للمدخلات الصغيرة."
+            },
+            {
+                question: "أي تدوين يصف 'الحد الأعلى لأسوأ سيناريو' (Worst-Case Upper Bound) لزمن تشغيل الخوارزمية؟",
+                options: ["Big-O (O)", "Big-Omega (Ω)", "Big-Theta (Θ)", "كل ما سبق"],
+                answer: 0,
+                hint: "نحن نبحث عن التدوين الذي يضمن أن الخوارزمية لن تعمل 'أبطأ' من حد معين."
+            },
+            {
+                question: "ما هو عدد المقارنات في أسوأ سيناريو للبحث عن عنصر في قائمة مرتبطة (Singly Linked List) طولها n؟",
+                options: ["O(log n)", "O(1)", "O(n)", "O(n²)"],
+                answer: 2,
+                hint: "في أسوأ حال، قد تضطر إلى زيارة كل عقدة في القائمة للعثور على العنصر."
+            },
+            {
+                question: "رتب الدوال التالية من الأبطأ نمواً إلى الأسرع نمواً: 20n, 4n², log₃n, 3ⁿ",
+                options: ["log₃n, 20n, 4n², 3ⁿ", "20n, log₃n, 4n², 3ⁿ", "3ⁿ, 4n², 20n, log₃n", "log₃n, 3ⁿ, 20n, 4n²"],
+                answer: 0,
+                hint: "اللوغاريتمات أبطأ من الدوال الخطية، والخطية أبطأ من التربيعية، والتربيعية أبطأ من الأسية."
+            },
+            {
+                question: "ما هو تعقيد الزمن (Big-O) لكود يحتوي على حلقة خارجية (i=i/2) وداخلية (j=0 to i)؟",
+                options: ["O(n log n)", "O(n²)", "O(n)", "O(log n)"],
+                answer: 2,
+                hint: "الحلقة الخارجية لوغاريتمية. مجموع الحلقة الداخلية هو n + n/2 + n/4 ... وهو O(n)."
+            },
+            {
+                question: "ما هو تعقيد الزمن *لأفضل سيناريو* في 'Bubble Sort المحسّنة' (التي تتوقف مبكراً)؟",
+                options: ["O(n²)", "O(n log n)", "O(n)", "O(1)"],
+                answer: 2,
+                hint: "فكر في ماذا سيحدث إذا كانت المصفوفة مرتبة بالفعل. كم عدد المرورات التي ستحتاجها؟"
+            }
+        ];
+
+        let currentQuestionIndex = 0;
+        let score = 0;
+
+        function loadQuestion() {
+            // إخفاء التغذية الراجعة والتلميح
+            quizFeedback.classList.add('hidden');
+            aiHint.classList.add('hidden');
+            nextQuizBtn.classList.add('hidden');
+            quizOptions.innerHTML = ''; // مسح الخيارات القديمة
+            quizResult.innerHTML = '';
+            
+            if (currentQuestionIndex >= quizData.length) {
+                // نهاية الاختبار
+                quizQuestion.textContent = "انتهى الاختبار!";
+                quizProgress.textContent = "اكتمل الاختبار"; // <-- إضافة جديدة
+                quizResult.innerHTML = `<p class="text-2xl font-bold mt-4">نتيجتك: ${score} من ${quizData.length}</p>
+                    <button id="restartQuizBtn" class="mt-4 bg-blue-500 text-white px-8 py-3 rounded-full font-semibold hover:bg-blue-600 shadow-md hover:shadow-lg transform hover:-translate-y-0.5 transition-all duration-200">إعادة الاختبار</button>`;
+                
+                document.getElementById('restartQuizBtn').addEventListener('click', () => {
+                    currentQuestionIndex = 0;
+                    score = 0;
+                    loadQuestion();
+                });
+                return;
+            }
+
+            const q = quizData[currentQuestionIndex];
+            quizQuestion.textContent = q.question;
+            quizProgress.textContent = `السؤال ${currentQuestionIndex + 1} / ${quizData.length}`; // <-- إضافة جديدة
+            
+            q.options.forEach((option, index) => {
+                const optionId = `option${index}`;
+                const optionElement = `
+                    <div class="quiz-option">
+                        <input type="radio" name="quiz" id="${optionId}" value="${index}" class="hidden">
+                        <label for="${optionId}" class="block w-full p-4 border border-gray-300/50 rounded-xl shadow-sm hover:shadow-md transition-shadow duration-200 cursor-pointer hover:bg-white/50">
+                            ${option}
+                        </label>
+                    </div>
+                `;
+                quizOptions.innerHTML += optionElement;
+            });
+
+            // إضافة مستمعي الأحداث للخيارات
+            document.querySelectorAll('input[name="quiz"]').forEach(radio => {
+                radio.addEventListener('change', checkAnswer);
+            });
+        }
+
+        function checkAnswer(e) {
+            const selectedIndex = parseInt(e.target.value);
+            const q = quizData[currentQuestionIndex];
+
+            // تعطيل جميع الخيارات
+            document.querySelectorAll('input[name="quiz"]').forEach(radio => radio.disabled = true);
+
+            if (selectedIndex === q.answer) {
+                // إجابة صحيحة
+                score++;
+                quizFeedback.textContent = "إجابة صحيحة! أحسنت.";
+                quizFeedback.classList.remove('hidden', 'bg-red-100', 'text-red-700');
+                quizFeedback.classList.add('bg-green-100', 'text-green-700');
+            } else {
+                // إجابة خاطئة
+                quizFeedback.textContent = `إجابة خاطئة. الإجابة الصحيحة هي: ${q.options[q.answer]}`;
+                quizFeedback.classList.remove('hidden', 'bg-green-100', 'text-green-700');
+                quizFeedback.classList.add('bg-red-100', 'text-red-700');
+                
+                // إظهار التلميح
+                aiHintText.textContent = q.hint;
+                aiHint.classList.remove('hidden');
+            }
+            
+            nextQuizBtn.classList.remove('hidden');
+        }
+        
+        nextQuizBtn.addEventListener('click', () => {
+            currentQuestionIndex++;
+            loadQuestion();
+        });
+
+
+        // ===================================
+        //      4. منطق لوحة المقارنة
+        // ===================================
+
+        // --- خوارزميات الترتيب (نسخ للقياس، بدون محاكاة) ---
+        // ملاحظة: نستخدم نسخاً منفصلة بدون `async/await` أو `draw` لقياس الأداء الفعلي
+        
+        function bubbleSortLogic(arr) {
+            for (let i = 0; i < arr.length; i++) {
+                for (let j = 0; j < arr.length - i - 1; j++) {
+                    if (arr[j] > arr[j + 1]) swap(arr, j, j + 1);
+                }
+            }
+        }
+        
+        function selectionSortLogic(arr) {
+            for (let i = 0; i < arr.length; i++) {
+                let minIdx = i;
+                for (let j = i + 1; j < arr.length; j++) {
+                    if (arr[j] < arr[minIdx]) minIdx = j;
+                }
+                if (minIdx !== i) swap(arr, i, minIdx);
+            }
+        }
+        
+        function insertionSortLogic(arr) {
+            for (let i = 1; i < arr.length; i++) {
+                let current = arr[i];
+                let j = i - 1;
+                while (j >= 0 && arr[j] > current) {
+                    arr[j + 1] = arr[j];
+                    j--;
+                }
+                arr[j + 1] = current;
+            }
+        }
+        
+        function mergeSortLogic(arr) {
+            if (arr.length <= 1) return arr;
+            const mid = Math.floor(arr.length / 2);
+            const left = mergeSortLogic(arr.slice(0, mid));
+            const right = mergeSortLogic(arr.slice(mid));
+            return mergeLogic(left, right);
+        }
+        
+        function mergeLogic(left, right) {
+            let result = [], i = 0, j = 0;
+            while (i < left.length && j < right.length) {
+                if (left[i] < right[j]) {
+                    result.push(left[i++]);
+                } else {
+                    result.push(right[j++]);
+                }
+            }
+            return result.concat(left.slice(i)).concat(right.slice(j));
+        }
+
+        function quickSortLogic(arr) {
+             // نستخدم .sort() المدمجة كبديل لـ QuickSort لقياس الأداء
+             // لأن QuickSort (O(n log n)) المدمجة في المتصفحات غالباً ما تكون محسّنة للغاية.
+             arr.sort((a, b) => a - b);
+        }
+        
+        async function runComparison() {
+            startComparisonBtn.disabled = true;
+            comparisonLoader.classList.remove('hidden');
+            comparisonChart.innerHTML = '';
+
+            // استخدام `setTimeout` للسماح للمتصفح برسم شاشة التحميل
+            await sleep(50); 
+
+            const comparisonSize = 200; // حجم أصغر للمقارنة لتجنب تجميد المتصفح
+            let testArray = [];
+            for (let i = 0; i < comparisonSize; i++) {
+                testArray.push(Math.random());
+            }
+
+            const algorithmsToCompare = [
+                { name: "Bubble Sort", fn: bubbleSortLogic, color: "bg-red-500" },
+                { name: "Selection Sort", fn: selectionSortLogic, color: "bg-red-400" },
+                { name: "Insertion Sort", fn: insertionSortLogic, color: "bg-yellow-500" },
+                { name: "Merge Sort", fn: mergeSortLogic, color: "bg-green-500" },
+                { name: "Quick Sort (JS .sort())", fn: quickSortLogic, color: "bg-blue-500" },
+            ];
+            
+            let results = [];
+            let maxTime = 0;
+
+            for (const algo of algorithmsToCompare) {
+                const arrCopy = [...testArray];
+                const t0 = performance.now();
+                algo.fn(arrCopy);
+                const t1 = performance.now();
+                const time = t1 - t0;
+                results.push({ name: algo.name, time: time, color: algo.color });
+                if (time > maxTime) maxTime = time;
+            }
+            
+            // ترتيب النتائج من الأسرع للأبطأ
+            results.sort((a, b) => a.time - b.time);
+            maxTime = results[results.length-1].time; // أخذ أبطأ وقت
+            if (maxTime === 0) maxTime = 1; // تجنب القسمة على صفر
+
+            comparisonLoader.classList.add('hidden');
+            
+            results.forEach(res => {
+                const barWidth = (res.time / maxTime) * 100;
+                const barElement = `
+                    <div class="mb-2">
+                        <div class="flex justify-between items-center mb-1">
+                            <span class="font-semibold">${res.name}</span>
+                            <span class="text-sm font-bold text-gray-700">${res.time.toFixed(3)} ms</span>
+                        </div>
+                        <div class="w-full bg-gray-200 rounded-full h-8">
+                            <div class="${res.color} h-8 rounded-full" style="width: ${barWidth}%;"></div>
+                        </div>
+                    </div>
+                `;
+                comparisonChart.innerHTML += barElement;
+            });
+            
+            startComparisonBtn.disabled = false;
+        }
+
+        startComparisonBtn.addEventListener('click', runComparison);
+
+        // ===================================
+        //      5. التشغيل الأولي
+        // ===================================
+        function init() {
+            // إظهار قسم المحاكاة أولاً
+            showSection('visualizer');
+            
+            // إعداد المحاكي
+            resizeCanvas();
+            generateArray();
+            
+            // إعداد الاختبار
+            loadQuestion();
+        }
+        
+        // دالة مساعدة لتبديل الأقسام
+        function showSection(sectionId) {
+            contentSections.forEach(section => section.classList.add('hidden'));
+            document.getElementById(sectionId).classList.remove('hidden');
+            
+            navButtons.forEach(b => {
+                b.classList.remove('bg-blue-900', 'text-white');
+                b.classList.add('text-gray-700', 'hover:bg-gray-900/10');
+            });
+            const activeBtn = document.querySelector(`.nav-btn[data-section="${sectionId}"]`);
+            if (activeBtn) {
+                activeBtn.classList.add('bg-blue-500', 'text-white');
+                activeBtn.classList.remove('text-gray-700', 'hover:bg-gray-900/10');
+            }
+        }
+
+        init();
+
+    </script>
+</body>
+</html>
+
